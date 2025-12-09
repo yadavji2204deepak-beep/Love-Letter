@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter ❤</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #ffb6c1, #ff6f91);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* ❤ 3D HEART BUTTON */
+.open-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 170px;
+  height: 160px;
+  background: linear-gradient(145deg, #ff2e73, #d90054);
+  color: white;
+  font-size: 1.1em;
+  padding: 25px;
+  border: none;
+  cursor: pointer;
+  border-radius: 50% 50% 0 0;
+  clip-path: polygon(
+    50% 0%, 61% 9%, 72% 2%, 85% 8%, 92% 20%, 95% 34%, 90% 50%,
+    75% 70%, 50% 100%, 25% 70%, 10% 50%, 5% 34%, 8% 20%, 15% 8%,
+    28% 2%, 39% 9%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  box-shadow: 
+    0 8px 0 #b80046,
+    0 0 25px #ff005d,
+    inset 0 8px 15px rgba(255,255,255,0.4);
+  transition: 0.25s;
+}
+.open-btn:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+.open-btn:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+/* ❤ Progress Bar */
+.progress-container {
+  width: 80%;
+  max-width: 350px;
+  height: 25px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 20px;
+  margin: 0 auto;
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #ff005d;
+  border-radius: 20px;
+  transition: 0.2s;
+  box-shadow: 0 0 20px #ff005d;
+}
+
+.progress-text {
+  text-align: center;
+  color: #fff;
+  margin-top: 10px;
+  font-size: 1.1em;
+  display: none;
+}
+
+/* Envelope animation */
+.envelope {
+  width: 320px;
+  height: 200px;
+  background: #fff;
+  margin: 150px auto 0;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  opacity: 0;
+  display: none;
+}
+
+.openEnvelope {
+  animation: openEnvelope 3s forwards ease-in-out;
+}
+
+@keyframes openEnvelope {
+  0% { transform: translateY(200px) scale(0.5); opacity: 0; }
+  50% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-150px) scale(1.1); opacity: 0; }
+}
+
+/* Letter box */
+.letter-box {
+  width: 85%;
+  max-width: 600px;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  margin: 0 auto;
+  margin-top: -50px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.2);
+  opacity: 0;
+  display: none;
+}
+
+.showLetter {
+  animation: showLetter 2s ease-in-out forwards;
+}
+
+@keyframes showLetter {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typing effect */
+.typing {
+  font-size: 1.3em;
+  color: #fff;
+  white-space: pre-wrap;
+  border-right: 3px solid #fff;
+  overflow: hidden;
+}
+
+/* I LOVE YOU Animation */
+.love-text {
+  position: fixed;
+  top: 50%;
+  width: 100%;
+  text-align: center;
+  left: 0;
+  transform: translateY(-50%);
+  font-size: 3em;
+  color: #ffffff;
+  text-shadow: 0 0 40px #ff005d;
+  opacity: 0;
+  display: none;
+}
+
+.loveShow {
+  animation: loveShow 4s ease-in-out forwards;
+}
+
+@keyframes loveShow {
+  0% { opacity: 0; transform: scale(0.5) translateY(-50%); }
+  50% { opacity: 1; transform: scale(1.2) translateY(-50%); }
+  100% { opacity: 1; transform: scale(1) translateY(-50%); }
+}
+
+/* flying hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  color: #ff407d;
+  animation: fly 5s linear infinite;
+}
+@keyframes fly {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-800px) scale(2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<button class="open-btn" id="openBtn">Open<br>Love Letter 💌</button>
+
+<!-- Loading Bar -->
+<div class="progress-container" id="progressContainer">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+<div class="progress-text" id="progressText">Loading Love… 0%</div>
+
+<div class="envelope" id="envelope"></div>
+
+<div class="letter-box" id="letterBox">
+  <div class="typing" id="typingText"></div>
+</div>
+
+<div class="love-text" id="loveText">I LOVE YOU ❤</div>
+
+<script>
+const msg = 
+`My Love,  
+Distance hume door zaroor rakhta hai,  
+par tumhari yaadein… tumhari hansi…  
+har pal mere saath rehti hai.  
+
+Main bas itna jaanta hoon—  
+I love you more than words,  
+more than distance,  
+more than anything. ❤`;
+
+document.getElementById("openBtn").onclick = () => {
+    
+    document.getElementById("openBtn").style.display = "none";
+
+    document.getElementById("progressContainer").style.display = "block";
+    document.getElementById("progressText").style.display = "block";
+
+    let progress = 0;
+    const bar = document.getElementById("progressBar");
+    const text = document.getElementById("progressText");
+
+    const loading = setInterval(() => {
+        progress += Math.floor(Math.random() * 10) + 5;
+        if (progress > 100) progress = 100;
+
+        bar.style.width = progress + "%";
+        text.innerHTML = "Loading Love… " + progress + "%";
+
+        if (progress === 100) {
+            clearInterval(loading);
+
+            setTimeout(() => {
+                document.getElementById("progressContainer").style.display = "none";
+                document.getElementById("progressText").style.display = "none";
+
+                const envelope = document.getElementById("envelope");
+                envelope.style.display = "block";
+                envelope.classList.add("openEnvelope");
+
+                setTimeout(() => {
+                    document.getElementById("letterBox").style.display = "block";
+                    document.getElementById("letterBox").classList.add("showLetter");
+
+                    typingEffect(msg);
+                }, 3000);
+
+                setTimeout(() => {
+                    document.getElementById("loveText").style.display = "block";
+                    document.getElementById("loveText").classList.add("loveShow");
+                }, 9000);
+
+            }, 700);
+        }
+
+    }, 300);
+};
+
+function typingEffect(text) {
+    let i = 0;
+    const speed = 40;
+    const target = document.getElementById("typingText");
+
+    function type() {
+        if (i < text.length) {
+            target.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+
+/* flying hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
